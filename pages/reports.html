@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports — Green Surgical ERP</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/invoice.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+</head>
+<body data-root="../" data-page="reports" data-module="reports" data-title="Reports" data-parent="" data-parent-href="">
+<div id="pageContent" hidden>
+<div class="page-header">
+  <div><h1>Reports</h1><p>Pick a report, choose the dates, then print it or download it for Excel.</p></div>
+  <div class="page-actions">
+    <button class="btn btn-outline-secondary" id="rpPrint"><i class="bi bi-printer me-1"></i>Print Report</button>
+    <button class="btn btn-outline-secondary" id="rpPdf"><i class="bi bi-file-earmark-pdf me-1"></i>Save as PDF</button>
+    <button class="btn btn-primary" id="rpExcel"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Export to Excel</button>
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-3">
+    <div class="d-lg-none"><label class="form-label" for="rpSelect">Choose a report</label><select id="rpSelect" class="form-select"></select></div>
+    <div class="card-box d-none d-lg-block"><div class="card-head"><h2>Choose a report</h2></div><div class="report-pick" id="rpPick" role="group" aria-label="Reports"></div></div>
+  </div>
+  <div class="col-lg-9">
+    <div class="card-box mb-3"><div class="card-body-pad">
+      <div class="row g-2 align-items-end" id="rpFilters">
+        <div class="col-12" data-f="date"><span class="form-label d-block">Quick dates</span>
+          <div class="d-flex flex-wrap gap-2" id="rpPresets" role="group" aria-label="Quick dates">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-p="today">Today</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-p="month">This Month</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-p="lastmonth">Last Month</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-p="year">This Year</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-p="all">All Time</button>
+          </div></div>
+        <div class="col-6 col-md-3" data-f="date"><label class="form-label" for="rpFrom">From date</label><input type="date" id="rpFrom" class="form-control"></div>
+        <div class="col-6 col-md-3" data-f="date"><label class="form-label" for="rpTo">To date</label><input type="date" id="rpTo" class="form-control"></div>
+        <div class="col-12 col-md-3" data-f="date"><label class="form-label" for="rpMonth">Or pick a month</label><input type="month" id="rpMonth" class="form-control"></div>
+        <div class="col-12 col-md-4" data-f="product"><label class="form-label" for="rpProduct">Product</label><div class="input-group"><input id="rpProduct" class="form-control" placeholder="All products"><button type="button" class="btn btn-outline-secondary" id="rpProductX" aria-label="Show all products" title="Show all products"><i class="bi bi-x-lg"></i></button></div></div>
+        <div class="col-12 col-md-4" data-f="customer"><label class="form-label" for="rpCustomer">Customer</label><select id="rpCustomer" class="form-select"></select></div>
+        <div class="col-12 col-md-4" data-f="supplier"><label class="form-label" for="rpSupplier">Supplier</label><select id="rpSupplier" class="form-select"></select></div>
+      </div>
+    </div></div>
+    <div id="rpOut"></div>
+  </div>
+</div>
+</div>
+<noscript><p style="padding:24px">This application needs JavaScript. Please turn JavaScript on in your browser.</p></noscript>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/navigation.js"></script>
+<script src="../assets/js/permissions.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/services.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/reports.js"></script>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>

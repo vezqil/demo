@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — Green Surgical ERP</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/invoice.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/premium.css">
+</head>
+<body data-root="" data-page="dashboard" data-module="" data-title="Dashboard" data-parent="" data-parent-href="">
+<div id="pageContent" hidden>
+<div class="page-header">
+  <div><h1 id="dHello">Dashboard</h1><p id="dSub">Here is how your business is doing today.</p></div>
+</div>
+<div id="dAlerts" class="d-grid gap-2 mb-3"></div>
+<h2 class="h6 text-muted text-uppercase mb-2" style="letter-spacing:.05em">What do you want to do?</h2>
+<div class="quick-actions mb-2" id="dQuick"></div>
+<p class="mb-4 small text-muted"><i class="bi bi-lightbulb me-1"></i>New here? <button type="button" class="btn btn-link p-0 align-baseline small" data-help="purchase">Learn how to create an invoice or add stock, step by step</button>.</p>
+<div id="dPending" class="mb-4" hidden></div>
+<div class="row g-3 mb-4 row-cols-2 row-cols-md-3 row-cols-xl-5" id="dCards"></div>
+<div class="row g-3 mb-4" id="dCharts" hidden>
+  <div class="col-xl-6"><div class="card-box h-100"><div class="card-head"><h2>Sales vs Purchases (last 6 months)</h2></div><div class="card-body-pad"><div class="chart-box"><canvas id="chSP" role="img" aria-label="Sales versus purchases chart"></canvas></div><p class="small text-muted mt-2 mb-0" id="chSPtxt"></p></div></div></div>
+  <div class="col-xl-6"><div class="card-box h-100"><div class="card-head"><h2>Monthly Revenue</h2></div><div class="card-body-pad"><div class="chart-box"><canvas id="chRev" role="img" aria-label="Monthly revenue chart"></canvas></div><p class="small text-muted mt-2 mb-0" id="chRevtxt"></p></div></div></div>
+  <div class="col-xl-6"><div class="card-box h-100"><div class="card-head"><h2>Stock Movement (last 14 days)</h2></div><div class="card-body-pad"><div class="chart-box"><canvas id="chMv" role="img" aria-label="Stock in and out chart"></canvas></div><p class="small text-muted mt-2 mb-0" id="chMvtxt"></p></div></div></div>
+  <div class="col-xl-6"><div class="card-box h-100"><div class="card-head"><h2>Stock Value by Category</h2></div><div class="card-body-pad"><div class="chart-box"><canvas id="chCat" role="img" aria-label="Category distribution chart"></canvas></div><p class="small text-muted mt-2 mb-0" id="chCattxt"></p></div></div></div>
+</div>
+<div class="row g-3" id="dLists"></div>
+</div>
+<noscript><p style="padding:24px">This application needs JavaScript. Please turn JavaScript on in your browser.</p></noscript>
+<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="assets/vendor/chartjs/chart.umd.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/navigation.js"></script>
+<script src="assets/js/permissions.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/services.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/dashboard.js"></script>
+<script src="assets/js/ui.js"></script>
+</body>
+</html>

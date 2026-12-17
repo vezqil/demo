@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pending Orders — Green Surgical ERP</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/invoice.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+</head>
+<body data-root="../" data-page="pending-orders" data-module="" data-title="Pending Orders" data-parent="" data-parent-href="">
+<div id="pageContent" hidden>
+<div class="page-header">
+  <div><h1>Pending Orders</h1><p>Sales and purchase orders that are not finished yet. The ones due soonest are at the top.</p></div>
+  <div class="page-actions">
+    <a class="btn btn-outline-secondary" href="sales.html#t-orders" data-perm="sales:view"><i class="bi bi-cart-check me-1"></i>All sales orders</a>
+    <a class="btn btn-outline-secondary" href="purchases.html#t-orders" data-perm="purchases:view"><i class="bi bi-bag-plus me-1"></i>All purchase orders</a>
+  </div>
+</div>
+<div class="row g-3 mb-3 row-cols-2 row-cols-xl-4" id="pTiles"></div>
+<div class="help-strip mb-3"><i class="bi bi-info-circle"></i><div><strong>How to read this list:</strong> a <span class="due-chip amber">yellow</span> row is due <strong>today</strong> or <strong>tomorrow</strong>. A <span class="due-chip red">red</span> row is already late. A pending order is one that is still a Draft, Sent or Confirmed. Click any row to open it.</div></div>
+<div class="card-box flat-table">
+  <div class="table-toolbar">
+    <div class="search-box"><i class="bi bi-search"></i><input id="pSearch" type="search" class="form-control" placeholder="Search order number or name…" aria-label="Search pending orders"></div>
+    <select id="pDue" class="form-select" aria-label="Due date">
+      <option value="">Any due date</option><option value="soon">Due today or tomorrow</option><option value="today">Due today</option><option value="tomorrow">Due tomorrow</option><option value="overdue">Overdue</option>
+    </select>
+    <select id="pType" class="form-select" aria-label="Order type"><option value="">Sales and purchase</option><option value="sales">Sales orders</option><option value="purchase">Purchase orders</option></select>
+    <select id="pStatus" class="form-select" aria-label="Order status"><option value="">Any status</option><option>Draft</option><option>Sent</option><option>Confirmed</option></select>
+    <button class="btn btn-outline-secondary ms-auto" id="pExport"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Export to Excel</button>
+  </div>
+  <div id="pTable"></div>
+</div>
+</div>
+<noscript><p style="padding:24px">This application needs JavaScript. Please turn JavaScript on in your browser.</p></noscript>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/navigation.js"></script>
+<script src="../assets/js/permissions.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/services.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/pending-orders.js"></script>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>

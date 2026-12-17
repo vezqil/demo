@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity Logs — Green Surgical ERP</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/invoice.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+</head>
+<body data-root="../" data-page="activity" data-module="activity" data-title="Activity Logs" data-parent="" data-parent-href="">
+<div id="pageContent" hidden>
+<div class="page-header">
+  <div><h1>Activity Logs</h1><p>A record of who did what and when. Entries cannot be changed.</p></div>
+  <div class="page-actions"><button class="btn btn-outline-secondary" id="lExport"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Export to Excel</button></div>
+</div>
+<div class="row g-3 mb-3" id="lCards"></div>
+<div class="card-box flat-table">
+  <div class="table-toolbar">
+    <div class="search-box"><i class="bi bi-search"></i><input id="lSearch" type="search" class="form-control" placeholder="Search record ID, action, value…" aria-label="Search logs"></div>
+    <select id="lUser" class="form-select" aria-label="User"><option value="">All users</option></select>
+    <select id="lModule" class="form-select" aria-label="Module"><option value="">All modules</option></select>
+    <select id="lAction" class="form-select" aria-label="Action"><option value="">All actions</option></select>
+    <label class="small text-muted mb-0" for="lFrom">From</label><input type="date" id="lFrom" class="form-control" style="min-width:140px">
+    <label class="small text-muted mb-0" for="lTo">To</label><input type="date" id="lTo" class="form-control" style="min-width:140px">
+    <button type="button" class="btn btn-outline-secondary" id="lClear"><i class="bi bi-x-circle me-1"></i>Clear</button>
+  </div>
+  <div id="lTable"></div>
+</div>
+</div>
+<noscript><p style="padding:24px">This application needs JavaScript. Please turn JavaScript on in your browser.</p></noscript>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/navigation.js"></script>
+<script src="../assets/js/permissions.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/services.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/activity.js"></script>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>

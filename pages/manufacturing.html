@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manufacturing — Green Surgical ERP</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/invoice.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+</head>
+<body data-root="../" data-page="manufacturing" data-module="manufacturing" data-title="Manufacturing" data-parent="" data-parent-href="">
+<div id="pageContent" hidden>
+<div class="page-header">
+  <div><h1>Manufacturing</h1><p>Plan what you want to make, list the materials it needs, then complete the order to add the finished goods to stock.</p></div>
+  <div class="page-actions">
+    <button class="btn btn-outline-secondary" id="bomNew" data-perm="manufacturing:create"><i class="bi bi-diagram-3 me-1"></i>New Material List (BOM)</button>
+    <button class="btn btn-primary" id="poNew" data-perm="manufacturing:create"><i class="bi bi-plus-circle me-1"></i>New Production Order</button>
+  </div>
+</div>
+<div class="row g-3 mb-3" id="mCards"></div>
+
+<ul class="nav erp-tabs" role="tablist">
+  <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#m-overview" type="button" role="tab"><i class="bi bi-grid"></i>Overview</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#m-orders" type="button" role="tab"><i class="bi bi-clipboard-check"></i>Production Orders</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#m-bom" type="button" role="tab"><i class="bi bi-diagram-3"></i>Bill of Materials</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#m-consume" type="button" role="tab"><i class="bi bi-box-arrow-up"></i>Raw Material Consumption</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#m-goods" type="button" role="tab"><i class="bi bi-boxes"></i>Finished Goods</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#m-history" type="button" role="tab"><i class="bi bi-clock-history"></i>Production History</button></li>
+</ul>
+
+<div class="tab-content">
+  <!-- OVERVIEW -->
+  <div class="tab-pane fade show active" id="m-overview" role="tabpanel">
+    <div class="help-strip mb-3"><i class="bi bi-lightbulb"></i><div><strong>How it works:</strong> 1) Create a <em>Production Order</em> — choose what to make and how many. 2) Add the materials or parts needed (or load a saved material list). 3) When production is finished, press <em>Complete</em>, enter what was really used and made. Raw materials go down and finished goods go up automatically.</div></div>
+    <div class="row g-3">
+      <div class="col-lg-7"><div class="card-box h-100"><div class="card-head"><h2>Orders in progress or waiting</h2><a class="link-strong small" href="#m-orders" id="goOrders">See all orders</a></div><div class="card-body-pad pt-0" id="mQueue"></div></div></div>
+      <div class="col-lg-5"><div class="card-box h-100"><div class="card-head"><h2>Material shortage warnings</h2></div><div class="card-body-pad pt-0" id="mShort"></div></div></div>
+    </div>
+  </div>
+
+  <!-- ORDERS -->
+  <div class="tab-pane fade" id="m-orders" role="tabpanel"><div class="card-box flat-table">
+    <div class="table-toolbar">
+      <div class="search-box"><i class="bi bi-search"></i><input id="oSearch" type="search" class="form-control" placeholder="Search order number or product…" aria-label="Search production orders"></div>
+      <select id="oStatus" class="form-select" aria-label="Status"><option value="">All statuses</option><option>Planned</option><option>In Progress</option><option>Completed</option><option>Cancelled</option></select>
+    </div>
+    <div id="oTable"></div>
+  </div></div>
+
+  <!-- BOM -->
+  <div class="tab-pane fade" id="m-bom" role="tabpanel">
+    <div class="help-strip mb-3"><i class="bi bi-info-circle"></i><div>A <strong>Bill of Materials (BOM)</strong> is a saved list of what goes into <em>one</em> finished product. It is optional and only a starting point — you can always change the materials on a production order. Use it for raw-material manufacturing <em>or</em> for assembling ready-made parts.</div></div>
+    <div class="card-box flat-table">
+      <div class="table-toolbar"><div class="search-box"><i class="bi bi-search"></i><input id="bSearch" type="search" class="form-control" placeholder="Search material lists…" aria-label="Search BOM"></div></div>
+      <div id="bTable"></div>
+    </div>
+  </div>
+
+  <!-- CONSUMPTION -->
+  <div class="tab-pane fade" id="m-consume" role="tabpanel"><div class="card-box flat-table">
+    <div class="table-toolbar"><div class="search-box"><i class="bi bi-search"></i><input id="cSearch" type="search" class="form-control" placeholder="Search material or order…" aria-label="Search consumption"></div></div>
+    <div id="cTable"></div>
+  </div></div>
+
+  <!-- FINISHED GOODS -->
+  <div class="tab-pane fade" id="m-goods" role="tabpanel"><div class="card-box flat-table">
+    <div class="table-toolbar"><div class="search-box"><i class="bi bi-search"></i><input id="gSearch" type="search" class="form-control" placeholder="Search finished goods…" aria-label="Search finished goods"></div></div>
+    <div id="gTable"></div>
+  </div></div>
+
+  <!-- HISTORY -->
+  <div class="tab-pane fade" id="m-history" role="tabpanel"><div class="card-box flat-table">
+    <div class="table-toolbar">
+      <div class="search-box"><i class="bi bi-search"></i><input id="hSearch" type="search" class="form-control" placeholder="Search completed production…" aria-label="Search history"></div>
+      <button class="btn btn-outline-secondary ms-auto" id="hExport"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Export to Excel</button>
+    </div>
+    <div id="hTable"></div>
+  </div></div>
+</div>
+</div>
+
+<!-- Production order modal -->
+<div class="modal fade" id="poModal" tabindex="-1" aria-labelledby="poTitle"><div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"><form class="modal-content" id="poForm" novalidate>
+  <div class="modal-header"><h2 class="modal-title" id="poTitle">New Production Order</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body">
+    <input type="hidden" name="id">
+    <div class="form-section"><h3>1. What do you want to make?</h3>
+      <div class="row g-3">
+        <div class="col-md-6"><label class="form-label req" for="poProduct">Product to make</label><input class="form-control" id="poProduct" placeholder="Type a product name or code…" data-msg="Please choose the product you want to make." required></div>
+        <div class="col-6 col-md-2"><label class="form-label req" for="poQty">How many</label><input type="number" min="0.01" step="any" class="form-control" id="poQty" name="qty" required placeholder="e.g. 10" data-msg="Enter how many units to make."></div>
+        <div class="col-6 col-md-2"><label class="form-label" for="poStart">Start date</label><input type="date" class="form-control" id="poStart" name="startDate"></div>
+        <div class="col-6 col-md-2"><label class="form-label" for="poDue">Due date</label><input type="date" class="form-control" id="poDue" name="dueDate"></div>
+      </div>
+    </div>
+    <div class="form-section"><h3>2. Materials and parts needed</h3>
+      <div class="d-flex flex-wrap gap-2 align-items-end mb-2">
+        <div><label class="form-label mb-1" for="poBom">Start from a saved material list <span class="text-muted fw-normal">(optional)</span></label><select class="form-select" id="poBom"><option value="">— Choose a product first —</option></select></div>
+        <button type="button" class="btn btn-outline-secondary" id="poLoadBom"><i class="bi bi-download me-1"></i>Load materials</button>
+      </div>
+      <div class="table-responsive"><table class="table items-table align-middle" id="poMats"><thead><tr><th scope="col">Material or part</th><th scope="col" class="text-end" style="width:130px">Needed per unit</th><th scope="col" class="text-end" style="width:130px">Total needed</th><th scope="col" class="text-end" style="width:150px">Estimated cost</th><th scope="col" style="width:50px"><span class="visually-hidden">Remove</span></th></tr></thead><tbody></tbody></table></div>
+      <button type="button" class="btn btn-sm btn-soft" id="poAddMat"><i class="bi bi-plus-lg me-1"></i>Add another material</button>
+      <div class="form-text mt-2">You can add raw materials (e.g. steel) or ready-made parts (e.g. wheels) — whatever your process needs.</div>
+    </div>
+    <div class="row g-3">
+      <div class="col-lg-7"><div class="form-section mb-0"><h3>3. Other costs <span class="text-muted fw-normal fs-6">(optional)</span></h3><div class="row g-3">
+        <div class="col-sm-6"><label class="form-label" for="poLabour">Labour cost</label><div class="input-group"><span class="input-group-text">PKR</span><input type="number" min="0" step="any" class="form-control" id="poLabour" name="labour" placeholder="0"></div></div>
+        <div class="col-sm-6"><label class="form-label" for="poOver">Other / factory costs</label><div class="input-group"><span class="input-group-text">PKR</span><input type="number" min="0" step="any" class="form-control" id="poOver" name="overhead" placeholder="0"></div></div>
+        <div class="col-12"><label class="form-label" for="poNotes">Notes</label><textarea class="form-control" id="poNotes" name="notes" rows="2" placeholder="Anything the workshop should know"></textarea></div></div></div></div>
+      <div class="col-lg-5"><div class="totals-box" id="poTotals"></div></div>
+    </div>
+  </div>
+  <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle me-1"></i>Save Production Order</button></div>
+</form></div></div>
+
+<!-- Complete modal -->
+<div class="modal fade" id="cpModal" tabindex="-1" aria-labelledby="cpTitle"><div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"><form class="modal-content" id="cpForm" novalidate>
+  <div class="modal-header"><h2 class="modal-title" id="cpTitle">Complete Production Order</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body">
+    <div class="help-strip warn mb-3"><i class="bi bi-exclamation-triangle"></i><div>Completing the order <strong>reduces the stock of the materials</strong> and <strong>adds the finished goods to stock</strong>. This cannot be undone, so please check the numbers.</div></div>
+    <div class="row g-3 mb-3">
+      <div class="col-md-6"><div class="fw-semibold" id="cpProduct"></div><div class="text-muted small" id="cpSub"></div></div>
+      <div class="col-md-3"><label class="form-label req" for="cpOut">Quantity actually made</label><input type="number" min="0.01" step="any" class="form-control" id="cpOut" required data-msg="Enter how many units were actually made."></div>
+    </div>
+    <div class="table-responsive"><table class="table items-table align-middle"><thead><tr><th scope="col">Material or part</th><th scope="col" class="text-end">Planned</th><th scope="col" class="text-end" style="width:140px">Actually used</th><th scope="col" class="text-end" style="width:140px">Wasted / scrap</th><th scope="col" class="text-end">In stock</th><th scope="col" class="text-end">Cost</th></tr></thead><tbody id="cpRows"></tbody></table></div>
+    <div class="row g-3 mt-1">
+      <div class="col-lg-7"><div class="row g-3">
+        <div class="col-sm-6"><label class="form-label" for="cpLabour">Labour cost</label><div class="input-group"><span class="input-group-text">PKR</span><input type="number" min="0" step="any" class="form-control" id="cpLabour"></div></div>
+        <div class="col-sm-6"><label class="form-label" for="cpOver">Other / factory costs</label><div class="input-group"><span class="input-group-text">PKR</span><input type="number" min="0" step="any" class="form-control" id="cpOver"></div></div>
+        <div class="col-12" id="cpWarn"></div></div></div>
+      <div class="col-lg-5"><div class="totals-box" id="cpTotals"></div></div>
+    </div>
+  </div>
+  <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-success" id="cpSubmit"><i class="bi bi-check2-circle me-1"></i>Complete &amp; Add to Stock</button></div>
+</form></div></div>
+
+<!-- BOM modal -->
+<div class="modal fade" id="bomModal" tabindex="-1" aria-labelledby="bomTitle"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><form class="modal-content" id="bomForm" novalidate>
+  <div class="modal-header"><h2 class="modal-title" id="bomTitle">New Material List (BOM)</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body"><input type="hidden" name="id">
+    <div class="row g-3 mb-3">
+      <div class="col-md-7"><label class="form-label req" for="bomProduct">Finished product</label><input class="form-control" id="bomProduct" placeholder="Type a product name or code…" required data-msg="Please choose the finished product."></div>
+      <div class="col-md-5"><label class="form-label" for="bomName">List name</label><input class="form-control" id="bomName" name="name" placeholder="e.g. Standard version"></div>
+    </div>
+    <div class="fw-semibold mb-1">What goes into <u>one</u> unit?</div>
+    <div class="table-responsive"><table class="table items-table align-middle" id="bomMats"><thead><tr><th scope="col">Material or part</th><th scope="col" class="text-end" style="width:150px">Quantity per unit</th><th scope="col" style="width:50px"><span class="visually-hidden">Remove</span></th></tr></thead><tbody></tbody></table></div>
+    <button type="button" class="btn btn-sm btn-soft" id="bomAddMat"><i class="bi bi-plus-lg me-1"></i>Add another material</button>
+    <div class="mt-3"><label class="form-label" for="bomNotes">Notes</label><textarea class="form-control" id="bomNotes" name="notes" rows="2"></textarea></div>
+  </div>
+  <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle me-1"></i>Save Material List</button></div>
+</form></div></div>
+
+<!-- View order modal -->
+<div class="modal fade" id="vModal" tabindex="-1" aria-labelledby="vTitle"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title" id="vTitle">Production order</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body" id="vBody"></div>
+  <div class="modal-footer" id="vFoot"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button></div>
+</div></div></div>
+</div>
+<noscript><p style="padding:24px">This application needs JavaScript. Please turn JavaScript on in your browser.</p></noscript>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/navigation.js"></script>
+<script src="../assets/js/permissions.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/services.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/manufacturing.js"></script>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>

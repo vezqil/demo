@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory — Green Surgical ERP</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/invoice.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+</head>
+<body data-root="../" data-page="inventory" data-module="inventory" data-title="Inventory" data-parent="" data-parent-href="">
+<div id="pageContent" hidden>
+<div class="page-header">
+  <div><h1>Inventory</h1><p>See how much stock you have, what came in, what went out, and what is running low.</p></div>
+  <div class="page-actions">
+    <a class="btn btn-outline-secondary" href="purchases.html" data-perm="purchases:view"><i class="bi bi-bag-plus me-1"></i>Buy stock (Purchase)</a>
+    <button class="btn btn-primary" id="adjNew" data-perm="inventory:create"><i class="bi bi-plus-slash-minus me-1"></i>Add / Remove Stock</button>
+  </div>
+</div>
+<div class="row g-3 mb-3" id="invCards"></div>
+<ul class="nav erp-tabs" role="tablist">
+  <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#t-overview" type="button" role="tab"><i class="bi bi-grid"></i>Stock Overview</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-in" type="button" role="tab"><i class="bi bi-box-arrow-in-down"></i>Stock In</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-out" type="button" role="tab"><i class="bi bi-box-arrow-up"></i>Stock Out</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-adj" type="button" role="tab"><i class="bi bi-sliders"></i>Stock Adjustments <span class="tab-count alert-count" id="adjCount" hidden></span></button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-history" type="button" role="tab"><i class="bi bi-clock-history"></i>Movement History</button></li>
+</ul>
+<div class="tab-content">
+  <div class="tab-pane fade show active" id="t-overview" role="tabpanel">
+    <div class="card-box flat-table">
+      <div class="table-toolbar">
+        <div class="search-box"><i class="bi bi-search"></i><input id="oSearch" type="search" class="form-control" placeholder="Search product or code…" aria-label="Search products"></div>
+        <select id="oCat" class="form-select" aria-label="Category"><option value="">All categories</option></select>
+        <select id="oState" class="form-select" aria-label="Stock level"><option value="">Any stock level</option><option value="attention">Low or out of stock</option><option>In Stock</option><option>Low Stock</option><option>Out of Stock</option></select>
+        <button class="btn btn-outline-secondary ms-auto" id="oExport"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Export to Excel</button>
+      </div>
+      <div id="oTable"></div>
+    </div>
+  </div>
+  <div class="tab-pane fade" id="t-in" role="tabpanel"><div class="card-box flat-table"><div id="inBox"></div></div></div>
+  <div class="tab-pane fade" id="t-out" role="tabpanel"><div class="card-box flat-table"><div id="outBox"></div></div></div>
+  <div class="tab-pane fade" id="t-adj" role="tabpanel">
+    <div class="help-strip mb-3"><i class="bi bi-info-circle"></i><div><strong>When to use this:</strong> to fix stock after a physical count, or to record damaged or found items. If you <em>bought</em> goods, please create a Purchase Invoice instead — stock is added automatically as soon as you submit it. Adjustments by the Data Entry Operator wait for the Admin’s approval.</div></div>
+    <div class="card-box flat-table"><div id="adjBox"></div></div>
+  </div>
+  <div class="tab-pane fade" id="t-history" role="tabpanel"><div class="card-box flat-table"><div id="hisBox"></div></div></div>
+</div>
+
+<div class="modal fade" id="adjModal" tabindex="-1" aria-labelledby="adjTitle">
+  <div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="adjForm" novalidate>
+    <div class="modal-header"><h2 class="modal-title" id="adjTitle">Add or Remove Stock</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body"><div class="row g-3">
+      <div class="col-12"><label class="form-label req" for="adjProduct">Product</label><input class="form-control" id="adjProduct" placeholder="Type a product name or code…" required data-msg="Please choose a product from the list."><div class="form-text" id="adjNow">&nbsp;</div></div>
+      <div class="col-12"><span class="form-label d-block" id="adjDirLabel">What do you want to do?</span>
+        <div class="btn-group w-100" role="group" aria-labelledby="adjDirLabel"><input type="radio" class="btn-check" name="dir" id="adjIn" value="in" checked><label class="btn btn-outline-success" for="adjIn"><i class="bi bi-plus-circle me-1"></i>Add stock</label><input type="radio" class="btn-check" name="dir" id="adjOut" value="out"><label class="btn btn-outline-danger" for="adjOut"><i class="bi bi-dash-circle me-1"></i>Remove stock</label></div></div>
+      <div class="col-sm-6"><label class="form-label req" for="adjQty">Quantity</label><input type="number" min="0.01" step="any" class="form-control" id="adjQty" name="qty" required placeholder="e.g. 10" data-msg="Please enter the quantity."><div class="form-text" id="adjAfter">&nbsp;</div></div>
+      <div class="col-sm-6"><label class="form-label req" for="adjReason">Reason</label><select class="form-select" id="adjReason" name="reason" required data-msg="Please choose a reason."><option value="">Choose…</option><option>Opening stock</option><option>Count correction</option><option>Found stock</option><option>Damaged</option><option>Expired</option><option>Other</option></select></div>
+      <div class="col-12"><label class="form-label" for="adjNote">Note <span class="text-muted fw-normal">(optional)</span></label><input class="form-control" id="adjNote" name="note" placeholder="e.g. Found 12 pieces in the finishing section"></div>
+      <div class="col-12" id="adjApprovalNote"></div>
+    </div></div>
+    <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle me-1"></i>Save</button></div>
+  </form></div>
+</div>
+
+<div class="modal fade" id="mvModal" tabindex="-1" aria-labelledby="mvTitle">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title" id="mvTitle">Stock movement</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body" id="mvBody"></div>
+    <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button></div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="cardModal" tabindex="-1" aria-labelledby="cardTitle">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title" id="cardTitle">Stock card</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body" id="cardBody"></div>
+    <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button></div>
+  </div></div>
+</div>
+</div>
+<noscript><p style="padding:24px">This application needs JavaScript. Please turn JavaScript on in your browser.</p></noscript>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/navigation.js"></script>
+<script src="../assets/js/permissions.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/services.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/inventory.js"></script>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>

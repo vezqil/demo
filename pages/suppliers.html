@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suppliers — Green Surgical ERP</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/invoice.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+</head>
+<body data-root="../" data-page="suppliers" data-module="suppliers" data-title="Suppliers" data-parent="" data-parent-href="">
+<div id="pageContent" hidden>
+<div class="page-header">
+  <div><h1>Suppliers</h1><p>Companies you buy raw materials and products from. Click a supplier to see purchases, payments and what you owe.</p></div>
+  <div class="page-actions"><button class="btn btn-outline-secondary" id="sExport"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Export to Excel</button><button class="btn btn-primary" id="sAdd" data-perm="suppliers:create"><i class="bi bi-person-plus me-1"></i>Add New Supplier</button></div>
+</div>
+<div class="row g-3 mb-3" id="sCards"></div>
+<div class="card-box flat-table">
+  <div class="table-toolbar">
+    <div class="search-box"><i class="bi bi-search"></i><input id="sSearch" type="search" class="form-control" placeholder="Search name, company, phone, city…" aria-label="Search suppliers"></div>
+    <select id="sBal" class="form-select" aria-label="Balance"><option value="">Any balance</option><option value="owes">We owe money</option><option value="clear">No balance</option></select>
+  </div>
+  <div id="sTable"></div>
+</div>
+</div>
+<noscript><p style="padding:24px">This application needs JavaScript. Please turn JavaScript on in your browser.</p></noscript>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/navigation.js"></script>
+<script src="../assets/js/permissions.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/services.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/parties.js"></script>
+<script src="../assets/js/suppliers.js"></script>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>

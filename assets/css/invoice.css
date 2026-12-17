@@ -1,0 +1,75 @@
+/* =====================================================================
+   Invoice templates — A4 and 80mm thermal receipt.
+   Used on screen (invoice-details.html) AND inside the print iframe.
+   ===================================================================== */
+.invoice-stage { background: #e9edf3; border-radius: var(--radius, 12px); padding: 24px; overflow: auto; display: flex; justify-content: center; }
+.invoice-sheet {
+  width: 210mm; min-height: 297mm; background: #fff; color: #111827; padding: 14mm 14mm 12mm;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif; font-size: 11.5px; line-height: 1.45;
+  box-shadow: 0 8px 30px rgba(15, 42, 79, .18); position: relative; display: flex; flex-direction: column; flex: 0 0 auto;
+}
+.inv-head { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 12px; border-bottom: 3px solid #0f2a4f; }
+.inv-company { display: flex; gap: 12px; align-items: flex-start; }
+.inv-logo { width: 58px; height: 58px; border-radius: 10px; background: #0f2a4f; color: #fff; display: grid; place-items: center; font-size: 28px; overflow: hidden; flex: 0 0 58px; }
+.inv-logo img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.inv-company h1 { font-size: 18px; margin: 0 0 2px; color: #0f2a4f; font-weight: 700; }
+.inv-company p { margin: 0; color: #4b5563; font-size: 10.5px; }
+.inv-title { text-align: right; }
+.inv-title .doc-type { font-size: 20px; font-weight: 800; letter-spacing: .06em; color: #0f2a4f; text-transform: uppercase; }
+.inv-title table { margin-left: auto; margin-top: 6px; font-size: 11px; }
+.inv-title td { padding: 1px 0 1px 12px; }
+.inv-title td:first-child { color: #6b7280; }
+.inv-title td:last-child { font-weight: 650; }
+.inv-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
+.inv-box { border: 1px solid #d5dbe5; border-radius: 6px; padding: 8px 12px; }
+.inv-box h4 { font-size: 9.5px; text-transform: uppercase; letter-spacing: .08em; color: #6b7280; margin: 0 0 4px; font-weight: 700; }
+.inv-box strong { font-size: 13px; color: #0f2a4f; }
+.inv-box p { margin: 1px 0; }
+table.inv-table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+.inv-table th { background: #0f2a4f; color: #fff; font-size: 10px; text-transform: uppercase; letter-spacing: .04em; padding: 6px 7px; text-align: left; font-weight: 650; }
+.inv-table td { padding: 6px 7px; border-bottom: 1px solid #e2e6ee; vertical-align: top; }
+.inv-table tbody tr:nth-child(even) td { background: #f8fafc; }
+.inv-table .r { text-align: right; } .inv-table .c { text-align: center; }
+.inv-table td.code { color: #6b7280; font-size: 10.5px; }
+.inv-spacer { flex: 1; min-height: 12px; }
+.inv-footer { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; margin-top: 14px; }
+.inv-notes { font-size: 10.5px; color: #4b5563; }
+.inv-notes h4 { font-size: 9.5px; text-transform: uppercase; letter-spacing: .08em; color: #6b7280; margin: 0 0 3px; }
+table.inv-totals { width: 100%; border-collapse: collapse; }
+.inv-totals td { padding: 3px 0; }
+.inv-totals td:last-child { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+.inv-totals tr.grand td { border-top: 2px solid #0f2a4f; padding-top: 6px; font-size: 14px; font-weight: 800; color: #0f2a4f; }
+.inv-totals tr.due td { font-weight: 800; }
+.inv-status { display: inline-block; border: 1.5px solid currentColor; border-radius: 4px; padding: 1px 8px; font-weight: 800; letter-spacing: .06em; font-size: 10.5px; text-transform: uppercase; }
+.inv-status.paid { color: #167a46; } .inv-status.partial { color: #b45309; } .inv-status.unpaid { color: #b3261e; } .inv-status.pending { color: #6b7280; }
+.inv-sign { display: flex; justify-content: space-between; gap: 40px; margin-top: 38px; }
+.inv-sign div { flex: 1; border-top: 1px solid #6b7280; padding-top: 4px; text-align: center; font-size: 10.5px; color: #4b5563; }
+.inv-watermark { position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%) rotate(-24deg); font-size: 74px; font-weight: 900; letter-spacing: .08em; color: rgba(179, 38, 30, .10); border: 8px solid rgba(179, 38, 30, .10); padding: 0 24px; border-radius: 10px; pointer-events: none; text-transform: uppercase; }
+.inv-watermark.pending { color: rgba(138, 90, 0, .10); border-color: rgba(138, 90, 0, .10); font-size: 56px; }
+.inv-watermark.ok { color: rgba(22, 122, 70, .08); border-color: rgba(22, 122, 70, .08); }
+.inv-foot-note { text-align: center; color: #6b7280; font-size: 10px; margin-top: 10px; border-top: 1px dashed #cbd2de; padding-top: 6px; }
+
+/* ---------- Thermal receipt (80 mm) ---------- */
+.receipt {
+  width: 80mm; background: #fff; color: #000; padding: 5mm 4mm 6mm; font-family: "Courier New", ui-monospace, Menlo, monospace;
+  font-size: 11.5px; line-height: 1.35; box-shadow: 0 8px 30px rgba(15, 42, 79, .18); flex: 0 0 auto; position: relative;
+}
+.receipt .rc-center { text-align: center; }
+.receipt h1 { font-size: 15px; font-weight: 800; margin: 0 0 2px; text-transform: uppercase; }
+.receipt .rc-sep { border: 0; border-top: 1px dashed #000; margin: 6px 0; }
+.receipt .rc-row { display: flex; justify-content: space-between; gap: 6px; }
+.receipt .rc-item { margin-bottom: 4px; }
+.receipt .rc-item .nm { font-weight: 700; }
+.receipt .rc-total { font-size: 14px; font-weight: 800; }
+.receipt .rc-doc { font-weight: 800; border: 1px solid #000; display: inline-block; padding: 1px 8px; margin: 4px 0; letter-spacing: .08em; }
+.receipt .rc-small { font-size: 10px; }
+
+@media print {
+  body { background: #fff !important; }
+  .invoice-stage { background: none; padding: 0; display: block; overflow: visible; }
+  .invoice-sheet, .receipt { box-shadow: none; margin: 0; }
+}
+
+/* line description, printed under the product name */
+.inv-desc { font-size: 10px; line-height: 1.35; color: #555; margin-top: 2px; white-space: pre-line; overflow-wrap: anywhere; }
+.rc-desc { font-size: 10px; white-space: pre-line; overflow-wrap: anywhere; }

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoices — Green Surgical ERP</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/invoice.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+</head>
+<body data-root="../" data-page="invoices" data-module="invoices" data-title="Invoices" data-parent="" data-parent-href="">
+<div id="pageContent" hidden>
+<div class="page-header">
+  <div><h1>Invoices</h1><p>All purchase and sales invoices in one place. Click an invoice to see it or print it.</p></div>
+  <div class="page-actions">
+    <a class="btn btn-primary" href="invoice-create.html?type=sales" data-perm="sales:create"><i class="bi bi-plus-circle me-1"></i>New Sales Invoice</a>
+    <a class="btn btn-navy" href="invoice-create.html?type=purchase" data-perm="purchases:create"><i class="bi bi-plus-circle me-1"></i>New Purchase Invoice</a>
+  </div>
+</div>
+<div id="invBanner"></div>
+<div class="card-box flat-table"><div id="invList"></div></div>
+</div>
+<noscript><p style="padding:24px">This application needs JavaScript. Please turn JavaScript on in your browser.</p></noscript>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/navigation.js"></script>
+<script src="../assets/js/permissions.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/services.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/invoice-render.js"></script>
+<script src="../assets/js/invoice-list.js"></script>
+<script src="../assets/js/invoices.js"></script>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>

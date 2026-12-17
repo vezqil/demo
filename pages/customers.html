@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customers — Green Surgical ERP</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/invoice.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+</head>
+<body data-root="../" data-page="customers" data-module="customers" data-title="Customers" data-parent="" data-parent-href="">
+<div id="pageContent" hidden>
+<div class="page-header">
+  <div><h1>Customers</h1><p>Hospitals, dealers and individual buyers. Click a customer to see their invoices, payments and balance.</p></div>
+  <div class="page-actions"><button class="btn btn-outline-secondary" id="cExport"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Export to Excel</button><button class="btn btn-primary" id="cAdd" data-perm="customers:create"><i class="bi bi-person-plus me-1"></i>Add New Customer</button></div>
+</div>
+<div class="row g-3 mb-3" id="cCards"></div>
+<div class="card-box flat-table">
+  <div class="table-toolbar">
+    <div class="search-box"><i class="bi bi-search"></i><input id="cSearch" type="search" class="form-control" placeholder="Search name, business, phone, city…" aria-label="Search customers"></div>
+    <select id="cType" class="form-select" aria-label="Customer type"><option value="">All customer types</option><option>Hospital</option><option>Medical Dealer</option><option>Retail Customer</option><option>Individual Customer</option><option>Other</option></select>
+    <select id="cBal" class="form-select" aria-label="Balance"><option value="">Any balance</option><option value="owes">Owes money</option><option value="clear">No balance</option><option value="over">Over credit limit</option></select>
+  </div>
+  <div id="cTable"></div>
+</div>
+</div>
+<noscript><p style="padding:24px">This application needs JavaScript. Please turn JavaScript on in your browser.</p></noscript>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/navigation.js"></script>
+<script src="../assets/js/permissions.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/services.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/parties.js"></script>
+<script src="../assets/js/customers.js"></script>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>

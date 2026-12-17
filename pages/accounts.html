@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accounts &amp; Finance — Green Surgical ERP</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/invoice.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+</head>
+<body data-root="../" data-page="accounts" data-module="accounts" data-title="Accounts & Finance" data-parent="" data-parent-href="">
+<div id="pageContent" hidden>
+<div class="page-header">
+  <div><h1>Accounts &amp; Finance</h1><p>See your cash and bank balances, who owes you, who you owe, and whether the business is making a profit.</p></div>
+  <div class="page-actions">
+    <button class="btn btn-success" id="qaRecv" data-perm="accounts:create"><i class="bi bi-cash-coin me-1"></i>Record Payment Received</button>
+    <button class="btn btn-navy" id="qaMade" data-perm="accounts:create"><i class="bi bi-send me-1"></i>Record Payment Made</button>
+  </div>
+</div>
+<ul class="nav erp-tabs" role="tablist">
+  <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#t-over" type="button" role="tab"><i class="bi bi-speedometer2"></i>Overview</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-acc" type="button" role="tab"><i class="bi bi-bank"></i>Cash &amp; Bank</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-rec" type="button" role="tab"><i class="bi bi-arrow-down-left-circle"></i>Customers Owe You</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-pay" type="button" role="tab"><i class="bi bi-arrow-up-right-circle"></i>You Owe Suppliers</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-in" type="button" role="tab"><i class="bi bi-cash-coin"></i>Payments Received</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-out" type="button" role="tab"><i class="bi bi-send"></i>Payments Made</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-ledger" type="button" role="tab"><i class="bi bi-journal-text"></i>Account Ledger</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-cash" type="button" role="tab"><i class="bi bi-book"></i>Cashbook</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-pl" type="button" role="tab"><i class="bi bi-graph-up-arrow"></i>Profit &amp; Loss</button></li>
+  </ul>
+<div class="tab-content">
+  <div class="tab-pane fade show active" id="t-over" role="tabpanel">
+    <div class="row g-3 mb-3" id="aCards"></div>
+    <div class="help-strip mb-3"><i class="bi bi-info-circle"></i><div><strong>Part payments are fine.</strong> When a customer or supplier pays only a part of an invoice, record that amount. The invoice shows <em>Partial</em> and the remaining balance. When the full amount is paid it shows <em>Paid</em>. An invoice with nothing paid shows <em>Unpaid</em>.</div></div>
+    <div class="row g-3">
+      <div class="col-lg-7"><div class="card-box h-100"><div class="card-head"><h2>Money in and money out — last 6 months</h2></div><div class="card-body-pad"><div class="chart-box"><canvas id="aChart" role="img" aria-label="Money in versus money out, last 6 months"></canvas></div></div></div></div>
+      <div class="col-lg-5"><div class="card-box h-100"><div class="card-head"><h2>Your accounts</h2></div><div class="card-body-pad" id="aOverAccs"></div></div></div>
+    </div>
+  </div>
+  <div class="tab-pane fade" id="t-acc" role="tabpanel">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2"><div class="text-muted">Cash in hand and bank accounts. Click an account to see every entry in it.</div><button class="btn btn-primary" id="accAdd" data-admin-only><i class="bi bi-plus-circle me-1"></i>Add Account</button></div>
+    <div class="row g-3" id="accList"></div>
+  </div>
+  <div class="tab-pane fade" id="t-rec" role="tabpanel"><div class="card-box flat-table"><div class="table-toolbar"><div class="search-box"><i class="bi bi-search"></i><input id="rcSearch" type="search" class="form-control" placeholder="Search customer…" aria-label="Search customers"></div><button class="btn btn-outline-secondary ms-auto" id="rcExport"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Export to Excel</button></div><div id="rcTable"></div></div></div>
+  <div class="tab-pane fade" id="t-pay" role="tabpanel"><div class="card-box flat-table"><div class="table-toolbar"><div class="search-box"><i class="bi bi-search"></i><input id="pySearch" type="search" class="form-control" placeholder="Search supplier…" aria-label="Search suppliers"></div><button class="btn btn-outline-secondary ms-auto" id="pyExport"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Export to Excel</button></div><div id="pyTable"></div></div></div>
+  <div class="tab-pane fade" id="t-in" role="tabpanel"><div class="card-box flat-table"><div id="inBox"></div></div></div>
+  <div class="tab-pane fade" id="t-out" role="tabpanel"><div class="card-box flat-table"><div id="outBox"></div></div></div>
+  <div class="tab-pane fade" id="t-ledger" role="tabpanel">
+    <div class="card-box flat-table">
+      <div class="table-toolbar"><select id="lgAcc" class="form-select" aria-label="Account" style="min-width:230px"></select><label class="small text-muted mb-0" for="lgFrom">From</label><input id="lgFrom" type="date" class="form-control" style="min-width:140px"><label class="small text-muted mb-0" for="lgTo">To</label><input id="lgTo" type="date" class="form-control" style="min-width:140px"><button class="btn btn-outline-secondary" id="lgClear" type="button"><i class="bi bi-x-circle me-1"></i>Clear</button><button class="btn btn-outline-secondary ms-auto" id="lgExport"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Export to Excel</button></div>
+      <div class="p-3 pb-0 row g-2" id="lgSum"></div>
+      <div id="lgTable"></div>
+    </div>
+  </div>
+  <div class="tab-pane fade" id="t-cash" role="tabpanel">
+    <div class="card-box flat-table">
+      <div class="table-toolbar"><div class="btn-group" role="group" aria-label="Which book"><input type="radio" class="btn-check" name="bk" id="bkCash" value="Cash" checked><label class="btn btn-outline-primary" for="bkCash"><i class="bi bi-cash-stack me-1"></i>Cashbook</label><input type="radio" class="btn-check" name="bk" id="bkBank" value="Bank"><label class="btn btn-outline-primary" for="bkBank"><i class="bi bi-bank me-1"></i>Bank book</label></div><label class="small text-muted mb-0" for="cbFrom">From</label><input id="cbFrom" type="date" class="form-control" style="min-width:140px"><label class="small text-muted mb-0" for="cbTo">To</label><input id="cbTo" type="date" class="form-control" style="min-width:140px"><button class="btn btn-outline-secondary ms-auto" id="cbExport"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Export to Excel</button></div>
+      <div class="p-3 pb-0 row g-2" id="cbSum"></div>
+      <div id="cbTable"></div>
+    </div>
+  </div>
+  <div class="tab-pane fade" id="t-pl" role="tabpanel">
+    <div class="card-box mb-3"><div class="card-body-pad d-flex flex-wrap gap-2 align-items-end">
+      <div><label class="form-label" for="plPreset">Period</label><select id="plPreset" class="form-select"><option value="month">This month</option><option value="last">Last month</option><option value="year">This year</option><option value="all">All time</option><option value="custom">Choose dates…</option></select></div>
+      <div><label class="form-label" for="plFrom">From</label><input id="plFrom" type="date" class="form-control"></div>
+      <div><label class="form-label" for="plTo">To</label><input id="plTo" type="date" class="form-control"></div>
+      <button class="btn btn-outline-secondary ms-auto" id="plPrint"><i class="bi bi-printer me-1"></i>Print</button>
+    </div></div>
+    <div class="row g-3"><div class="col-lg-6"><div class="card-box h-100"><div class="card-head"><h2>Profit &amp; Loss statement</h2></div><div class="card-body-pad" id="plBody"></div></div></div>
+    <div class="col-lg-6"><div class="card-box h-100"><div class="card-head"><h2>At a glance</h2></div><div class="card-body-pad"><div class="chart-box"><canvas id="plChart" role="img" aria-label="Profit and loss chart"></canvas></div></div></div></div></div>
+  </div>
+</div>
+
+<div class="modal fade" id="whoModal" tabindex="-1" aria-labelledby="whoTitle"><div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="whoForm" novalidate>
+  <div class="modal-header"><h2 class="modal-title" id="whoTitle">Record payment</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body"><label class="form-label req" for="whoInput" id="whoLabel">Who?</label><input class="form-control" id="whoInput" placeholder="Type a name…" required data-msg="Please choose a name from the list."><div class="form-text">Next you will choose the invoice and the amount.</div></div>
+  <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Continue <i class="bi bi-arrow-right ms-1"></i></button></div>
+</form></div></div>
+<div class="modal fade" id="accModal" tabindex="-1" aria-labelledby="accTitle"><div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="accForm" novalidate>
+  <div class="modal-header"><h2 class="modal-title" id="accTitle">Add Account</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body"><input type="hidden" name="id"><div class="row g-3">
+    <div class="col-12"><label class="form-label req" for="afName">Account name</label><input class="form-control" id="afName" name="name" required placeholder="e.g. Meezan Bank — Current A/C" data-msg="Please enter the account name."></div>
+    <div class="col-sm-6"><label class="form-label req" for="afKind">Type</label><select class="form-select" id="afKind" name="kind" required><option>Cash</option><option>Bank</option></select></div>
+    <div class="col-sm-6"><label class="form-label" for="afNum">Account number</label><input class="form-control" id="afNum" name="number" placeholder="Optional"></div>
+    <div class="col-sm-6"><label class="form-label" for="afOpen">Opening balance (PKR)</label><input type="number" step="0.01" class="form-control" id="afOpen" name="opening" placeholder="0"></div>
+    <div class="col-sm-6"><label class="form-label" for="afStatus">Status</label><select class="form-select" id="afStatus" name="status"><option>Active</option><option>Inactive</option></select></div>
+  </div></div>
+  <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle me-1"></i>Save</button></div>
+</form></div></div>
+</div>
+<noscript><p style="padding:24px">This application needs JavaScript. Please turn JavaScript on in your browser.</p></noscript>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/vendor/chartjs/chart.umd.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/navigation.js"></script>
+<script src="../assets/js/permissions.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/services.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/payments.js"></script>
+<script src="../assets/js/accounts.js"></script>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>

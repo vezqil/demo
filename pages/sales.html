@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales — Green Surgical ERP</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/invoice.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+</head>
+<body data-root="../" data-page="sales" data-module="sales" data-title="Sales" data-kind="sales" data-parent="" data-parent-href="">
+<div id="pageContent" hidden>
+<div class="page-header">
+  <div><h1>Sales</h1><p>Sell to hospitals, dealers and customers. Create sales invoices, plan orders and record returns.</p></div>
+  <div class="page-actions">
+    <a class="btn btn-outline-secondary" href="#t-orders" data-goto="t-orders" data-perm="sales:create"><i class="bi bi-clipboard-plus me-1"></i>New Sales Order</a>
+    <a class="btn btn-primary" href="invoice-create.html?type=sales" data-perm="sales:create"><i class="bi bi-plus-circle me-1"></i>New Sales Invoice</a>
+  </div>
+</div>
+<ul class="nav erp-tabs" role="tablist">
+  <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#t-overview" type="button" role="tab"><i class="bi bi-grid"></i>Overview</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-orders" type="button" role="tab"><i class="bi bi-clipboard-check"></i>Sales Orders</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-invoices" type="button" role="tab"><i class="bi bi-receipt"></i>Invoices</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-returns" type="button" role="tab"><i class="bi bi-arrow-return-left"></i>Returns <span class="tab-count alert-count" id="retCount" hidden></span></button></li>
+</ul>
+<div class="tab-content">
+  <div class="tab-pane fade show active" id="t-overview" role="tabpanel"><div id="ovBox"></div></div>
+  <div class="tab-pane fade" id="t-orders" role="tabpanel">
+    <div class="help-strip mb-3"><i class="bi bi-info-circle"></i><div><strong>What is an order?</strong> A sales order is a plan or promise. It does <em>not</em> change your stock or accounts. When the goods are really supplier, press <em>Create Invoice</em> on the order.</div></div>
+    <div class="card-box flat-table">
+      <div class="table-toolbar">
+        <div class="search-box"><i class="bi bi-search"></i><input id="oSearch" type="search" class="form-control" placeholder="Search order number or name…" aria-label="Search orders"></div>
+        <select id="oStatus" class="form-select" aria-label="Order status"><option value="">Any status</option></select>
+        <button class="btn btn-outline-secondary ms-auto" id="oExport"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Export to Excel</button>
+        <button class="btn btn-primary" id="oNew" data-perm="sales:create"><i class="bi bi-plus-circle me-1"></i>New Sales Order</button>
+      </div>
+      <div id="oTable"></div>
+    </div>
+  </div>
+  <div class="tab-pane fade" id="t-invoices" role="tabpanel"><div class="card-box flat-table"><div id="invHost"></div></div></div>
+  <div class="tab-pane fade" id="t-returns" role="tabpanel">
+    <div class="help-strip mb-3"><i class="bi bi-info-circle"></i><div><strong>About returns:</strong> a return is sent to the Admin for approval. <strong>Stock changes only after the Admin approves it.</strong></div></div>
+    <div class="card-box flat-table">
+      <div class="table-toolbar">
+        <div class="search-box"><i class="bi bi-search"></i><input id="rSearch" type="search" class="form-control" placeholder="Search return or invoice number…" aria-label="Search returns"></div>
+        <select id="rStatus" class="form-select" aria-label="Return status"><option value="">Any status</option><option>Pending Approval</option><option>Approved</option><option>Rejected</option></select>
+        <button class="btn btn-outline-secondary ms-auto" id="rExport"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Export to Excel</button>
+        <button class="btn btn-primary" id="rNew" data-perm="sales:create"><i class="bi bi-plus-circle me-1"></i>New Customer Return</button>
+      </div>
+      <div id="rTable"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderTitle">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable"><form class="modal-content" id="orderForm" novalidate>
+    <div class="modal-header"><h2 class="modal-title" id="orderTitle">New Sales Order</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body"><div class="row g-3 mb-3">
+      <div class="col-md-5"><label class="form-label req" for="oParty">Customer</label><input class="form-control" id="oParty" placeholder="Type a name to search…" required data-msg="Please choose from the list."></div>
+      <div class="col-md-3 col-6"><label class="form-label req" for="oDate">Order date</label><input type="date" class="form-control" id="oDate" required></div>
+      <div class="col-md-4 col-6"><label class="form-label" for="oExpected">Expected date <span class="text-muted fw-normal">(optional)</span></label><input type="date" class="form-control" id="oExpected"></div>
+      <div class="col-md-5" id="oTypeWrap" hidden><label class="form-label" for="oSaleType">Type of sale</label><select class="form-select" id="oSaleType"></select></div>
+      <div class="col-12"><label class="form-label" for="oNotes">Notes <span class="text-muted fw-normal">(optional)</span></label><input class="form-control" id="oNotes" placeholder="e.g. Deliver to hospital store, call before arrival"></div>
+    </div><h3 class="h6">Products</h3><div id="oItems"></div>
+    <div class="row justify-content-end mt-3"><div class="col-md-5 col-lg-4"><div class="totals-box"><div class="row-t"><span>Subtotal</span><strong id="oSub">PKR 0</strong></div><div class="row-t"><span>Discount</span><strong id="oDisc">PKR 0</strong></div><div class="row-t"><span>Tax</span><strong id="oTax">PKR 0</strong></div><div class="row-t balance"><span>Order Total</span><strong id="oGrand">PKR 0</strong></div></div></div></div></div>
+    <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" id="oSave"><i class="bi bi-check2-circle me-1"></i>Save Order</button></div>
+  </form></div>
+</div>
+<div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="viewTitle">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title" id="viewTitle">Details</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body" id="viewBody"></div><div class="modal-footer" id="viewFoot"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button></div>
+  </div></div>
+</div>
+<div class="modal fade" id="retModal" tabindex="-1" aria-labelledby="retTitle">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable"><form class="modal-content" id="retForm" novalidate>
+    <div class="modal-header"><h2 class="modal-title" id="retTitle">New Return</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body"><div class="help-strip mb-3"><i class="bi bi-info-circle"></i><div>Choose the submitted invoice, then type how many of each product are coming back. <strong>Stock changes only after the Admin approves.</strong></div></div>
+    <div class="row g-3"><div class="col-md-8"><label class="form-label req" for="rInv">Invoice</label><select class="form-select" id="rInv" required data-msg="Please choose an invoice."></select></div>
+    <div class="col-md-4"><label class="form-label req" for="rDate">Return date</label><input type="date" class="form-control" id="rDate" required></div>
+    <div class="col-12" id="rLines"></div>
+    <div class="col-12"><label class="form-label req" for="rReason">Reason</label><input class="form-control" id="rReason" required data-msg="Please write why the goods are being returned." placeholder="e.g. Item arrived damaged"></div></div></div>
+    <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" id="rSave"><i class="bi bi-send me-1"></i>Submit Return for Approval</button></div>
+  </form></div>
+</div>
+</div>
+<noscript><p style="padding:24px">This application needs JavaScript. Please turn JavaScript on in your browser.</p></noscript>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/navigation.js"></script>
+<script src="../assets/js/permissions.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/services.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/invoice-render.js"></script>
+<script src="../assets/js/invoice-list.js"></script>
+<script src="../assets/js/items-editor.js"></script>
+<script src="../assets/js/parties.js"></script>
+<script src="../assets/js/trade.js"></script>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>

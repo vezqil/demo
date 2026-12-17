@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expenses — Green Surgical ERP</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/invoice.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+</head>
+<body data-root="../" data-page="expenses" data-module="expenses" data-title="Expenses" data-parent="" data-parent-href="">
+<div id="pageContent" hidden>
+<div class="page-header">
+  <div><h1>Expenses</h1><p>Record money spent on rent, salaries, bills and other running costs. Every expense is saved in the history below.</p></div>
+  <div class="page-actions"><button class="btn btn-outline-secondary" id="xExport"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Export to Excel</button><button class="btn btn-primary" id="xAdd" data-perm="expenses:create"><i class="bi bi-plus-circle me-1"></i>Add Expense</button></div>
+</div>
+<div class="row g-3 mb-3" id="xCards"></div>
+<div class="row g-3 mb-3">
+  <div class="col-lg-5"><div class="card-box h-100"><div class="card-head"><h2>Where the money went (this month)</h2></div><div class="card-body-pad"><div class="chart-box"><canvas id="xChart" aria-label="Expenses by category this month" role="img"></canvas></div><div id="xChartNone" class="text-muted small" hidden>No expenses recorded this month yet.</div></div></div></div>
+  <div class="col-lg-7"><div class="card-box flat-table h-100">
+    <div class="card-head pb-2"><h2>Expense History</h2></div>
+    <div class="table-toolbar">
+      <div class="search-box"><i class="bi bi-search"></i><input id="xSearch" type="search" class="form-control" placeholder="Search description or reference…" aria-label="Search expenses"></div>
+      <select id="xCat" class="form-select" aria-label="Category"><option value="">All categories</option></select>
+      <select id="xMethod" class="form-select" aria-label="Payment method"><option value="">Any payment method</option></select>
+      <label class="small text-muted mb-0" for="xFrom">From</label><input id="xFrom" type="date" class="form-control" style="min-width:140px">
+      <label class="small text-muted mb-0" for="xTo">To</label><input id="xTo" type="date" class="form-control" style="min-width:140px">
+      <button class="btn btn-outline-secondary" id="xClear" type="button"><i class="bi bi-x-circle me-1"></i>Clear</button>
+    </div>
+    <div id="xTable"></div>
+    <div class="px-3 py-2 border-top d-flex justify-content-between small"><span class="text-muted">Total of the expenses shown above</span><strong id="xTotal" class="text-money">PKR 0</strong></div>
+  </div></div>
+</div>
+<div class="modal fade" id="xModal" tabindex="-1" aria-labelledby="xModalTitle"><div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="xForm" novalidate>
+  <div class="modal-header"><h2 class="modal-title" id="xModalTitle">Add Expense</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body"><div class="row g-3">
+    <div class="col-sm-6"><label class="form-label req" for="xfCat">Category</label><select class="form-select" id="xfCat" name="category" required data-msg="Please choose what the money was spent on."></select></div>
+    <div class="col-sm-6"><label class="form-label req" for="xfDate">Date</label><input type="date" class="form-control" id="xfDate" name="date" required></div>
+    <div class="col-12"><label class="form-label req" for="xfDesc">Description</label><input class="form-control" id="xfDesc" name="description" required placeholder="e.g. Electricity bill for the factory" data-msg="Please write a short description."></div>
+    <div class="col-sm-6"><label class="form-label req" for="xfAmt">Amount</label><div class="input-group"><span class="input-group-text">PKR</span><input type="number" min="0.01" step="0.01" class="form-control" id="xfAmt" name="amount" required placeholder="e.g. 25000" data-msg="Please enter the amount spent." data-minmsg="Please enter an amount greater than zero."></div></div>
+    <div class="col-sm-6"><label class="form-label req" for="xfMethod">Paid by</label><select class="form-select" id="xfMethod" name="method" required></select></div>
+    <div class="col-sm-6"><label class="form-label" for="xfAcc">Money taken from</label><select class="form-select" id="xfAcc" name="accountId"></select></div>
+    <div class="col-sm-6"><label class="form-label" for="xfRef">Reference number <span class="text-muted fw-normal">(optional)</span></label><input class="form-control" id="xfRef" name="ref" placeholder="e.g. bill or cheque number"></div>
+    <div class="col-12"><label class="form-label" for="xfNotes">Notes <span class="text-muted fw-normal">(optional)</span></label><textarea class="form-control" id="xfNotes" name="notes" rows="2"></textarea></div>
+    <div class="col-12"><div class="help-strip"><i class="bi bi-info-circle"></i><div>Once saved, an expense cannot be edited. If you made a mistake, please ask the Admin.</div></div></div>
+  </div></div>
+  <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle me-1"></i>Save Expense</button></div>
+</form></div></div>
+<div class="modal fade" id="xView" tabindex="-1" aria-labelledby="xViewTitle"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title" id="xViewTitle">Expense details</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body" id="xViewBody"></div>
+  <div class="modal-footer"><span id="xViewActions" class="me-auto d-flex gap-2"></span><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button></div>
+</div></div></div>
+</div>
+<noscript><p style="padding:24px">This application needs JavaScript. Please turn JavaScript on in your browser.</p></noscript>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/vendor/chartjs/chart.umd.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/navigation.js"></script>
+<script src="../assets/js/permissions.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/services.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/payments.js"></script>
+<script src="../assets/js/expenses.js"></script>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>

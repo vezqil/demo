@@ -1,0 +1,114 @@
+/* Obsidian theme. Screen only, so A4 and thermal printing are unchanged. */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@media screen {
+:root{--bg:#f5f5f2;--card:#fff;--text:#202124;--text-muted:#64686e;--border:#e2e2dd;--border-soft:#ededea;
+--obsidian:#171a1d;--obsidian-2:#202429;--accent:#c46b45;--accent-ink:#9f4f2d;--sand:#b9a58a;
+--navy-900:#202124;--navy-800:#202429;--navy-700:#30353b;--blue-600:#9f4f2d;--blue-500:#c46b45;--blue-100:#f3e4dc;--blue-50:#faf4f0;
+--radius:6px;--radius-sm:4px;--shadow-sm:none;--shadow-md:0 18px 48px rgba(23,26,29,.16);
+--ease:cubic-bezier(.2,.7,.2,1);--fast:.18s var(--ease);
+--bs-primary:#9f4f2d;--bs-primary-rgb:159,79,45;--bs-link-color:#9f4f2d;--bs-link-color-rgb:159,79,45;--bs-link-hover-color:#7c3c21}
+body{font-family:"Plus Jakarta Sans",Inter,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent)!important}
+.sidebar{background:var(--obsidian);color:#b9bcc1}
+.sidebar .brand-logo{background:var(--obsidian-2);color:var(--sand);border:1px solid #343a41;border-radius:4px}
+.brand-text small,.nav-group-label{text-transform:none;letter-spacing:0;color:#8d9197}
+.side-link{color:#b9bcc1;border-radius:4px;transition:background var(--fast),color var(--fast)}
+.side-link i{transition:transform var(--fast)}.side-link:hover i{transform:translateX(2px)}
+.side-link.active{background:var(--obsidian-2);box-shadow:inset 2px 0 var(--accent);color:#fff}
+.side-link.active i{color:#e0906c}
+.sidebar-user{background:var(--obsidian-2)}
+.avatar{background:var(--sand);color:var(--obsidian)}
+button.nav-group-label{display:flex;justify-content:space-between;width:100%;background:none;border:0}
+button.nav-group-label i{transition:transform var(--fast)}button.nav-group-label[aria-expanded=false] i{transform:rotate(-90deg)}
+.nav-sec{display:grid;grid-template-rows:1fr;transition:grid-template-rows .24s var(--ease),visibility .24s}
+.nav-sec>div{overflow:hidden;min-height:0}.nav-sec.shut{grid-template-rows:0fr;visibility:hidden}
+body.sidebar-collapsed .nav-sec.shut{grid-template-rows:1fr;visibility:visible}
+body:not(.sidebar-collapsed) .nav-tip{display:none}
+.main-wrap{transition:margin .22s var(--ease)}
+.topbar{background:rgba(245,245,242,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.dropdown-menu,.search-results,.combo-list{background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border:1px solid var(--border);box-shadow:var(--shadow-md)}
+.dropdown-menu.show,.search-results.show{animation:rise .2s var(--ease) backwards}
+.page-header{border-bottom:1px solid var(--obsidian);padding-bottom:16px}
+.page-header h1{font-size:1.75rem;font-weight:600;letter-spacing:-.035em}
+.card-box{border:1px solid var(--border);box-shadow:none}
+.btn{border-radius:4px;transition:background var(--fast),border-color var(--fast),transform .15s}.btn:active{transform:scale(.97)}
+.btn-primary,.btn-navy{--bs-btn-bg:#9f4f2d;--bs-btn-border-color:#9f4f2d;--bs-btn-hover-bg:#843f22;--bs-btn-hover-border-color:#843f22;--bs-btn-active-bg:#70351c;--bs-btn-disabled-bg:#9f4f2d;--bs-btn-disabled-border-color:#9f4f2d;background:var(--bs-btn-bg);border-color:var(--bs-btn-border-color)}
+.btn-primary:hover,.btn-navy:hover{background:var(--bs-btn-hover-bg)}
+.btn-outline-primary{--bs-btn-color:#9f4f2d;--bs-btn-border-color:#9f4f2d;--bs-btn-hover-bg:#9f4f2d;--bs-btn-hover-border-color:#9f4f2d;--bs-btn-active-bg:#843f22}
+.form-control:focus,.form-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(196,107,69,.18)}
+.form-check-input:checked{background-color:#9f4f2d;border-color:#9f4f2d}
+table.erp-table thead th{background:#fafaf8;color:var(--text-muted);text-transform:none;letter-spacing:0;border-bottom:1px solid var(--obsidian)}
+table.erp-table tbody tr:hover{background:var(--blue-50)}
+.pagination{--bs-pagination-active-bg:#202429;--bs-pagination-active-border-color:#202429}
+.pagination .active .page-link{background:#202429;border-color:#202429;color:#fff}
+.status{border-radius:3px}.status.s-green{color:#176550;background:#e5f1ec}.status.s-amber{color:#825816;background:#f8eedb}.status.s-red{color:#9b3d3d;background:#f7e6e4}.status.s-blue{color:#3f6482;background:#e7eef3}
+.erp-tabs .nav-link.active{color:var(--text);border-color:var(--accent)}
+.modal-content{border:0;border-radius:8px;box-shadow:var(--shadow-md)}
+.modal-header{background:var(--obsidian);color:#fff}.modal-title{color:#fff}.modal-header .btn-close{filter:invert(1)}
+.modal-backdrop.show{opacity:.55;backdrop-filter:blur(4px)}
+.app-toast{border-radius:4px;animation:rise .24s var(--ease) backwards}
+.tab-pane.active,#pageContent>*:not(.modal){animation:rise .32s var(--ease) backwards}
+#pageContent>:nth-child(3){animation-delay:50ms}#pageContent>:nth-child(n+4){animation-delay:90ms}
+/* dropdown lists: the keyboard-selected row is clearly dark, hover is a soft tint */
+.combo-item{transition:background .12s}
+.combo-item:hover{background:#ece8e1}
+.combo-item.active,.combo-item.active:hover{background:var(--obsidian-2);box-shadow:inset 3px 0 var(--accent)}
+.combo-item.active .c-main,.combo-item.active .c-right,.combo-item.active .c-right *{color:#fff}
+.combo-item.active .c-sub{color:#c9ccd1}
+/* Every data table: headings stay visible, only the rows scroll */
+.table-responsive{max-height:max(320px,calc(100vh - 250px));overflow:auto;overscroll-behavior:contain}
+.modal .table-responsive{max-height:none}
+#rpOut .table-responsive{max-height:none}
+table.erp-table thead th{position:sticky;top:0;z-index:3;box-shadow:0 1px 0 var(--obsidian)}
+/* Reports: title, summary tiles and column headings stay put; only the rows scroll */
+#rpOut>.report-sheet:has(.report-table){height:calc(100vh - 96px);min-height:380px;overflow:hidden}
+#rpOut>.report-sheet:has(.report-table)>.card-body-pad{display:flex;flex-direction:column;height:100%;min-height:0}
+#rpOut>.report-sheet:has(.report-table) .report-head,#rpOut>.report-sheet:has(.report-table) .row.g-2,#rpOut>.report-sheet:has(.report-table) p{flex:none}
+#rpOut .table-responsive{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+#rpOut .report-table{margin-bottom:0}
+#rpOut .report-table thead th{position:sticky;top:0;z-index:3;background:#fafaf8;box-shadow:0 1px 0 var(--obsidian)}
+/* dashboard: a ledger grid led by one obsidian figure */
+#dCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-inline:0;background:var(--border);border:1px solid var(--border)}
+#dCards>*{width:auto;margin:0;padding:0;background:#fff}#dCards>[hidden]{display:none}
+#dCards .stat-card{height:100%;border:0;border-radius:0}
+#dCards>:first-child{grid-area:span 2/span 2}
+#dCards>:first-child .stat-card{background:var(--obsidian);flex-direction:column;align-items:flex-start;justify-content:space-between;padding:28px}
+#dCards>:first-child .stat-card *{color:#fff}#dCards>:first-child .stat-icon{background:var(--obsidian-2)}
+#dCards>:first-child .stat-value{font-size:clamp(1.7rem,3.4vw,3rem);letter-spacing:-.04em}
+.stat-icon{border-radius:4px;background:#f1efea;color:var(--accent-ink)}
+.quick-btn{border-radius:4px;transition:border-color var(--fast),transform var(--fast)}.quick-btn:hover{border-color:var(--obsidian);transform:translateY(-2px)}
+.auth-wrap{background:linear-gradient(90deg,var(--obsidian) 42%,var(--bg) 42%)}.auth-card{border-radius:8px;box-shadow:var(--shadow-md)}
+#cmdk{width:min(560px,92vw);margin-top:12vh;padding:10px;border:1px solid #3a4047;border-radius:8px;background:rgba(23,26,29,.92);backdrop-filter:blur(18px);color:#fff}
+#cmdk::backdrop{background:rgba(23,26,29,.4)}#cmdk[open]{animation:rise .22s var(--ease)}
+#cmdk input{width:100%;background:var(--obsidian-2);border:0;color:#fff;padding:12px;border-radius:4px}
+#cmdk a{display:flex;gap:12px;padding:9px 12px;color:#d5d7da;border-radius:4px}#cmdk a:hover,#cmdk a:focus,#cmdk a.first{background:var(--obsidian-2);color:#fff}#cmdk a[hidden]{display:none}
+}
+@media screen and (max-width:991.98px){#dCards{grid-template-columns:repeat(2,minmax(0,1fr))}.auth-wrap{background:var(--obsidian)}}
+@keyframes rise{from{opacity:0;translate:0 8px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media screen and (max-width:575.98px){.main-wrap{min-width:0;overflow-x:clip}.topbar{gap:4px;padding-inline:8px}}
+
+/* pending orders: dashboard banner, due chips, highlighted rows */
+.pending-banner{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding:18px 22px;color:inherit;border-left:4px solid var(--border);transition:transform .15s,box-shadow .15s}
+a.pending-banner:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);color:inherit}
+.pending-banner.has-urgent{border-left-color:var(--amber)}
+.pending-banner .pb-main{display:flex;align-items:center;gap:16px;flex:1 1 260px;min-width:0}
+.pending-banner .pb-count{font-size:2.3rem;font-weight:700;line-height:1.05;letter-spacing:-.03em}
+.pending-banner .pb-chips{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 220px}
+.pending-banner .pb-go{font-weight:600;white-space:nowrap;color:var(--blue-600)}
+.due-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.due-chip.amber{background:#fde0a8;color:#6b4300}
+.due-chip.red{background:#f6c7c2;color:#8c1d16}
+tr.due-today>td,tr.due-tomorrow>td{background:var(--amber-bg)!important}
+tr.due-overdue>td{background:var(--red-bg)!important}
+tr.due-today>td:first-child,tr.due-tomorrow>td:first-child{box-shadow:inset 4px 0 0 #e0a100}
+tr.due-overdue>td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+a.stat-card.is-active{outline:2px solid var(--blue-600);outline-offset:-2px}
+
+/* Accounts overview: keep each money figure on one line, inside its card */
+#aCards .stat-card{min-width:0}
+#aCards .stat-value.acc-figure{font-size:clamp(1.05rem,1.6vw,1.35rem);white-space:nowrap;font-variant-numeric:tabular-nums}
+#aCards .stat-label{white-space:normal}
+/* all summary cards: the text column may shrink inside the card, and a money figure never splits across two lines */
+.stat-card>div:last-child{min-width:0}
+.stat-card .stat-value{white-space:nowrap}

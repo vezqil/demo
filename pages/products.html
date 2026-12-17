@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products — Green Surgical ERP</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/invoice.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+</head>
+<body data-root="../" data-page="products" data-module="products" data-title="Products" data-parent="" data-parent-href="">
+<div id="pageContent" hidden>
+<div class="page-header">
+  <div><h1>Products</h1><p>Everything you make, buy and sell. Click a product to see details and stock.</p></div>
+  <div class="page-actions">
+    <button class="btn btn-outline-secondary" id="pExport"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Export to Excel</button>
+    <button class="btn btn-primary" id="pAdd" data-perm="products:create"><i class="bi bi-plus-circle me-1"></i>Add New Product</button>
+  </div>
+</div>
+<div class="card-box flat-table">
+  <div class="table-toolbar">
+    <div class="search-box"><i class="bi bi-search" aria-hidden="true"></i><input id="pSearch" type="search" class="form-control" placeholder="Search by name or code…" aria-label="Search products"></div>
+    <select id="pCat" class="form-select" aria-label="Category"><option value="">All categories</option></select>
+    <select id="pType" class="form-select" aria-label="Product type"><option value="">All product types</option><option>Finished Product</option><option>Trading Product</option><option>Raw Material</option><option>Assembly Component</option></select>
+    <select id="pStock" class="form-select" aria-label="Stock level"><option value="">Any stock level</option><option value="In Stock">In stock</option><option value="Low Stock">Low stock</option><option value="Out of Stock">Out of stock</option></select>
+    <select id="pStatus" class="form-select" aria-label="Status"><option value="">Active &amp; inactive</option><option>Active</option><option>Inactive</option></select>
+  </div>
+  <div id="pTable"></div>
+</div>
+
+<div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalTitle">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <form class="modal-content" id="productForm" novalidate>
+      <div class="modal-header"><h2 class="modal-title" id="productModalTitle">Add New Product</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        <input type="hidden" name="id"><input type="hidden" name="image">
+        <div class="form-section"><h3><i class="bi bi-info-circle"></i>Basic details</h3><div class="row g-3">
+          <div class="col-md-8"><label class="form-label req" for="pfName">Product name</label><input class="form-control" id="pfName" name="name" required placeholder="e.g. Mayo Scissors Straight 6&quot;" data-msg="Please enter the product name."></div>
+          <div class="col-md-4"><label class="form-label req" for="pfSku">Product code</label><input class="form-control" id="pfSku" name="sku" required placeholder="e.g. SI-1009" data-msg="Please enter a product code."><div class="form-text">Must be different for every product.</div></div>
+          <div class="col-md-4"><label class="form-label req" for="pfCat">Category</label><select class="form-select" id="pfCat" name="category" required data-msg="Please choose a category."></select></div>
+          <div class="col-md-4"><label class="form-label" for="pfSub">Subcategory</label><select class="form-select" id="pfSub" name="subcategory"></select></div>
+          <div class="col-md-4"><label class="form-label req" for="pfType">Product type</label><select class="form-select" id="pfType" name="type" required data-msg="Please choose the product type."><option value="">Choose…</option><option>Finished Product</option><option>Trading Product</option><option>Raw Material</option><option>Assembly Component</option></select><div class="form-text">Finished = you make it. Trading = you buy and sell it.</div></div>
+          <div class="col-12"><label class="form-label" for="pfDesc">Description</label><textarea class="form-control" id="pfDesc" name="description" rows="2" placeholder="Short description (optional)"></textarea></div>
+        </div></div>
+        <div class="form-section"><h3><i class="bi bi-currency-exchange"></i>Price and stock</h3><div class="row g-3">
+          <div class="col-md-3"><label class="form-label req" for="pfUnit">Unit</label><select class="form-select" id="pfUnit" name="unit" required data-msg="Please choose a unit."></select></div>
+          <div class="col-md-3"><label class="form-label req" for="pfBuy">Buying / cost price</label><div class="input-group"><span class="input-group-text">PKR</span><input type="number" min="0" step="any" class="form-control" id="pfBuy" name="purchasePrice" required placeholder="0" data-msg="Enter the buying price (0 if unknown)."></div></div>
+          <div class="col-md-3"><label class="form-label req" for="pfSell">Selling price</label><div class="input-group"><span class="input-group-text">PKR</span><input type="number" min="0" step="any" class="form-control" id="pfSell" name="sellingPrice" required placeholder="0" data-msg="Enter the selling price (0 if unknown)."></div></div>
+          <div class="col-md-3"><label class="form-label req" for="pfMin">Low-stock warning at</label><input type="number" min="0" step="any" class="form-control" id="pfMin" name="minStock" required placeholder="e.g. 10" data-msg="Enter the minimum stock level."><div class="form-text">You get a warning at or below this.</div></div>
+          <div class="col-md-4" id="pfOpenWrap"><label class="form-label" for="pfOpen">Opening stock</label><input type="number" min="0" step="any" class="form-control" id="pfOpen" name="openingStock" placeholder="0"><div class="form-text">Quantity you already have today. Later stock changes come from invoices.</div></div>
+          <div class="col-md-4"><label class="form-label" for="pfStatus">Status</label><select class="form-select" id="pfStatus" name="status"><option>Active</option><option>Inactive</option></select><div class="form-text">Inactive products cannot be added to invoices.</div></div>
+          <div class="col-md-4"><label class="form-label" for="pfImg">Product picture</label><input type="file" accept="image/*" class="form-control" id="pfImg"><div class="form-text" id="pfImgNote">Optional.</div></div>
+        </div></div>
+        <div class="form-section"><h3><i class="bi bi-truck"></i>Suppliers and their prices</h3>
+          <p class="text-muted small">Add everyone you can buy this product from. A purchase invoice uses the chosen supplier’s price.</p>
+          <div id="pfSuppliers"></div>
+          <div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-soft" id="pfAddSupplier"><i class="bi bi-plus-circle me-1"></i>Add supplier</button><button type="button" class="btn btn-outline-secondary" id="pfNewSupplier"><i class="bi bi-person-plus me-1"></i>Create new supplier</button></div>
+        </div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle me-1"></i>Save Product</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade" id="productView" tabindex="-1" aria-labelledby="productViewTitle">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title" id="productViewTitle">Product details</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body" id="productViewBody"></div>
+    <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button><button type="button" class="btn btn-primary" id="pvEdit" data-perm="products:edit"><i class="bi bi-pencil me-1"></i>Edit</button></div>
+  </div></div>
+</div>
+</div>
+<noscript><p style="padding:24px">This application needs JavaScript. Please turn JavaScript on in your browser.</p></noscript>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/navigation.js"></script>
+<script src="../assets/js/permissions.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/services.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/parties.js"></script>
+<script src="../assets/js/products.js"></script>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>
